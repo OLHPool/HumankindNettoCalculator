@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kostenberekening BSO – Humankind</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint: #c8dfd4;
+  --mint-light: #dff0e8;
+  --mint-pale: #eef8f2;
+  --dark: #4a4e60;
+  --dark2: #3d4055;
+  --green: #3a7d5c;
+  --green-mid: #4e9970;
+  --green-light: #7bbfa0;
+  --green-pale: #d4ede0;
+  --text: #2d3142;
+  --text-mid: #4a4e60;
+  --text-muted: #7a8496;
+  --border: #c0d8cc;
+  --border-light: #daeae2;
+  --white: #ffffff;
+  --cream: #f7faf8;
+  --r: 14px;
+  --rs: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.site-header{
+  background: linear-gradient(160deg, #c8dfd4 0%, #dff0e8 60%, #b8d4c4 100%);
+  min-height:160px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:flex-end;
+  overflow:hidden;
+}
+.site-header::before{
+  content:'';
+  position:absolute;
+  right:60px; bottom:0;
+  width:180px; height:160px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160"><line x1="60" y1="160" x2="60" y2="60" stroke="%233d4055" stroke-width="1.5"/><line x1="90" y1="160" x2="90" y2="40" stroke="%233d4055" stroke-width="1.5"/><line x1="120" y1="160" x2="120" y2="70" stroke="%233d4055" stroke-width="1.5"/><circle cx="60" cy="55" r="16" fill="%23e8b84b" stroke="%233d4055" stroke-width="1.5"/><circle cx="60" cy="56" r="7" fill="none" stroke="%233d4055" stroke-width="1.2"/><circle cx="90" cy="33" r="16" fill="%23c85a5a" stroke="%233d4055" stroke-width="1.5"/><circle cx="90" cy="34" r="7" fill="none" stroke="%233d4055" stroke-width="1.2"/><circle cx="120" cy="63" r="16" fill="%23d4dce8" stroke="%233d4055" stroke-width="1.5"/><circle cx="120" cy="64" r="7" fill="none" stroke="%233d4055" stroke-width="1.2"/></svg>') no-repeat bottom center;
+  background-size: contain;
+  pointer-events:none;
+}
+.header-bar{
+  background:rgba(74,78,96,0.93);
+  width:100%;
+  padding:0.85rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+}
+.header-title-bar{
+  background:var(--dark2);
+  width:100%;
+  padding:0.7rem 2rem;
+  text-align:center;
+}
+.header-title{
+  font-size:clamp(0.95rem,2.5vw,1.15rem);
+  font-weight:700;
+  color:#fff;
+  line-height:1.3;
+}
+
+/* MAIN */
+.main-wrap{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border-light);padding:1.8rem;margin-bottom:1.4rem;box-shadow:0 2px 14px rgba(50,80,65,0.07)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--border-light)}
+.card-icon{width:38px;height:38px;background:var(--green-pale);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-icon svg{width:18px;height:18px;stroke:var(--green)}
+.card-title{font-size:1.05rem;font-weight:700;color:var(--dark)}
+.card-sub{font-size:0.8rem;color:var(--text-muted);margin-top:2px}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media(max-width:580px){.form-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:0.82rem;font-weight:700;color:var(--text-mid);letter-spacing:0.1px}
+.fg input,.fg select{
+  height:42px;padding:0 13px;
+  border:1.5px solid var(--border);border-radius:var(--rs);
+  font-family:'Nunito',sans-serif;font-size:0.92rem;color:var(--text);
+  background:var(--mint-pale);outline:none;appearance:none;-webkit-appearance:none;
+  transition:border-color .15s,box-shadow .15s
+}
+.fg input:focus,.fg select:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(78,153,112,.13);background:#fff}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'';position:absolute;right:13px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--green-mid);pointer-events:none}
+.sel-wrap select{padding-right:34px;width:100%}
+
+/* CHILDREN */
+.section-label{font-size:0.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-mid);margin-bottom:0.7rem}
+.children-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+@media(max-width:580px){.children-grid{grid-template-columns:1fr}}
+.child-card{background:var(--mint-pale);border:1.5px solid var(--border-light);border-radius:var(--rs);padding:1.1rem}
+.child-lbl{font-size:0.86rem;font-weight:700;color:var(--dark);margin-bottom:0.9rem;display:flex;align-items:center;gap:8px}
+.child-num{width:22px;height:22px;background:var(--green-mid);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700}
+
+/* BUTTONS */
+.btn-primary{background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:0 1.8rem;height:48px;font-family:'Nunito',sans-serif;font-size:0.97rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s}
+.btn-primary:hover{background:var(--dark)}
+.btn-secondary{background:transparent;color:var(--green);border:1.5px solid var(--green-mid);border-radius:var(--rs);padding:0 1.4rem;height:42px;font-family:'Nunito',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:background .15s}
+.btn-secondary:hover{background:var(--green-pale)}
+.action-row{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+.err{background:#fff3f3;border:1px solid #f5c6c6;color:#c0392b;border-radius:var(--rs);padding:.7rem 1rem;font-size:.83rem;display:none;margin-top:.7rem}
+
+/* RESULTS */
+#results-section{display:none}
+.info-bar{background:var(--green-pale);border-radius:var(--rs);padding:.9rem 1.1rem;margin-bottom:1.3rem;font-size:.84rem;color:var(--dark);display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.info-bar svg{flex-shrink:0;margin-top:1px;stroke:var(--green);width:17px;height:17px}
+
+/* Child result */
+.child-result{background:var(--mint-pale);border:1px solid var(--border-light);border-radius:var(--rs);padding:1.1rem;margin-bottom:.9rem}
+.cr-head{font-size:.86rem;font-weight:700;color:var(--dark);margin-bottom:.8rem;display:flex;align-items:center;gap:7px}
+.badge-1{background:var(--green-mid);color:#fff;font-size:.67rem;padding:2px 7px;border-radius:10px;font-weight:700}
+.badge-2{background:var(--green-light);color:#fff;font-size:.67rem;padding:2px 7px;border-radius:10px;font-weight:700}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:.85rem;border-bottom:1px solid var(--border-light)}
+.mrow:last-child{border-bottom:none}
+.mlbl{color:var(--text-muted)}
+.mval{font-weight:600;color:var(--text)}
+.mrow.total-r{border-top:2px solid var(--border);padding-top:8px;margin-top:2px;border-bottom:none}
+.mrow.total-r .mlbl{font-weight:700;color:var(--text)}
+.mrow.total-r .mval{font-size:1.03rem;color:var(--dark)}
+
+/* Compare table */
+.cmp-wrap{overflow-x:auto}
+.cmp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem}
+.cmp-table th{background:var(--dark);color:#fff;padding:9px 13px;text-align:left;font-weight:700;font-size:.8rem}
+.cmp-table th:first-child{border-radius:7px 0 0 0}
+.cmp-table th:last-child{border-radius:0 7px 0 0}
+.cmp-table td{padding:9px 13px;border-bottom:1px solid var(--border-light);vertical-align:middle}
+.cmp-table tr:nth-child(even) td{background:var(--mint-pale)}
+.cmp-table .tot td{background:var(--green-pale)!important;font-weight:700;color:var(--dark);font-size:.9rem}
+.cmp-table .grand td{background:var(--green)!important;color:#fff!important;font-weight:700;font-size:.93rem}
+.tag-ex{display:inline-block;background:#e1f5ea;color:#256b3e;font-size:.69rem;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:4px}
+.tag-in{display:inline-block;background:#e3f0fb;color:#1a5fa0;font-size:.69rem;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:4px}
+.v-ex{color:var(--green);font-weight:600}
+.v-in{color:#1a5fa0;font-weight:600}
+
+/* Fine print */
+.fine-print{background:var(--cream);border-left:3px solid var(--green-mid);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin-top:1rem}
+.fp-title{font-size:.78rem;font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.fine-print ul{list-style:none}
+.fine-print li{font-size:.76rem;color:var(--text-mid);padding:2px 0;display:flex;align-items:flex-start;gap:5px;line-height:1.5}
+.fine-print li::before{content:'→';color:var(--green-mid);flex-shrink:0}
+
+/* CALLBACK */
+.callback-section{background:var(--dark);border-radius:var(--r);padding:2rem 1.8rem;color:#fff;margin-top:2rem}
+.callback-section h2{font-size:1.3rem;font-weight:700;margin-bottom:.3rem;color:#fff}
+.callback-section p{color:rgba(255,255,255,.7);font-size:.88rem;margin-bottom:1.3rem;max-width:400px}
+.cb-form{display:flex;flex-direction:column;gap:.7rem;max-width:400px}
+.cb-input{width:100%;height:44px;padding:0 15px;border:1.5px solid rgba(255,255,255,.25);border-radius:var(--rs);background:rgba(255,255,255,.1);color:#fff;font-family:'Nunito',sans-serif;font-size:.9rem;outline:none;transition:border-color .15s,background .15s}
+.cb-input::placeholder{color:rgba(255,255,255,.42)}
+.cb-input:focus{border-color:var(--green-light);background:rgba(255,255,255,.15)}
+.btn-cb{height:46px;background:var(--green-light);color:var(--dark);border:none;border-radius:var(--rs);font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}
+.btn-cb:hover{background:#95cfb4}
+.cb-ok{display:none;background:rgba(255,255,255,.12);border-radius:var(--rs);padding:.9rem;color:#fff;font-size:.87rem;margin-top:.4rem}
+
+/* FOOTER */
+.site-footer{background:var(--dark2);padding:1.2rem 2rem;text-align:center;color:rgba(255,255,255,.4);font-size:.76rem}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  /* Header */
+  .site-header{min-height:110px}
+  .header-bar{padding:.8rem 1.2rem}
+  .header-title-bar{padding:.6rem 1.2rem}
+  .header-title{font-size:.95rem}
+
+  /* Main padding */
+  .main-wrap{padding:1.2rem 1rem 3rem}
+
+  /* Cards */
+  .card{padding:1.2rem;border-radius:10px;margin-bottom:1rem}
+  .card-head{gap:9px;margin-bottom:1rem;padding-bottom:.8rem}
+  .card-title{font-size:.97rem}
+  .card-sub{font-size:.75rem}
+
+  /* Kinderen: altijd 1 kolom */
+  .children-grid{grid-template-columns:1fr !important}
+  .child-card{padding:.9rem}
+
+  /* Knoppen: full width op mobiel */
+  .action-row{flex-direction:column;align-items:stretch}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center;height:50px;font-size:1rem}
+
+  /* Resultaten */
+  .info-bar{font-size:.8rem;padding:.8rem .9rem}
+  .child-result{padding:.9rem}
+  .mrow{font-size:.82rem}
+  .cr-head{font-size:.82rem}
+
+  /* Vergelijkingstabel: horizontaal scrollen + kleinere tekst */
+  .cmp-table{font-size:.76rem;min-width:520px}
+  .cmp-table th,.cmp-table td{padding:7px 9px}
+  .tag-ex,.tag-in{display:none} /* verberg labels op kleine schermen */
+
+  /* Fine print */
+  .fine-print li{font-size:.73rem}
+
+  /* Callback */
+  .callback-section{padding:1.5rem 1.2rem;border-radius:10px}
+  .callback-section h2{font-size:1.15rem}
+  .callback-section p{font-size:.84rem;margin-bottom:1rem}
+  .cb-form{max-width:100%}
+  .btn-cb{height:50px;font-size:1rem}
+}
+
+/* Extra small (onder 380px) */
+@media(max-width:380px){
+  .header-title{font-size:.9rem}
+  .card{padding:1rem}
+  .fg input,.fg select{height:46px;font-size:1rem} /* grotere touch targets */
+  .btn-primary,.btn-secondary,.btn-cb{height:52px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar"></div>
+</header>
+<div class="header-title-bar">
+  <div class="header-title">Berekening opvangkosten bruto en netto</div>
+</div>
+
+<main class="main-wrap">
+
+  <!-- Invoerkaart -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div><div class="card-title">Uw gezinssituatie</div><div class="card-sub">Vul uw gegevens in voor een berekening (tarieven 2026)</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label for="inkomen">Gezamenlijk toetsingsinkomen (per jaar)</label>
+        <input type="text" id="inkomen" placeholder="bijv. 65.000" inputmode="numeric">
+      </div>
+      <div class="fg">
+        <label for="aantalKinderen">Aantal kinderen met kinderopvang</label>
+        <div class="sel-wrap"><select id="aantalKinderen">
+          <option value="1">1 kind</option>
+          <option value="2" selected>2 kinderen</option>
+          <option value="3">3 kinderen</option>
+          <option value="4">4 kinderen</option>
+        </select></div>
+      </div>
+    </div>
+    <div id="kinderen-container" style="margin-top:1.4rem"></div>
+    <div class="err" id="err"></div>
+    <div class="action-row">
+      <button class="btn-primary" onclick="berekenKosten()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Bereken kosten
+      </button>
+      <button class="btn-secondary" onclick="resetForm()">Opnieuw beginnen</button>
+    </div>
+  </div>
+
+  <!-- Resultaten -->
+  <div id="results-section">
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="card-title">Resultaten per kind</div><div class="card-sub">Gebaseerd op uw inkomen en het gebruik</div></div>
+      </div>
+      <div class="info-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Het kind met de <strong>meeste uren</strong> per maand wordt aangemerkt als <strong>eerste kind</strong> en krijgt het laagste toeslagpercentage. Overige kinderen vallen onder het tarief voor tweede en volgende kinderen. Bij deze berekening gaan we uit van een BSO-middag van 4,5 uur.</span>
+      </div>
+      <div id="child-results"></div>
+    </div>
+
+    <div class="card" id="bso-vergelijk-card">
+      <div class="card-head">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div><div class="card-title">Vergelijking: BSO exclusief vs. inclusief vakantieopvang</div><div class="card-sub">Totaaloverzicht per maand voor alle kinderen</div></div>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr>
+            <th>Omschrijving</th>
+            <th>BSO exclusief <span class="tag-ex">zonder vakantie</span></th>
+            <th>BSO inclusief <span class="tag-in">met vakantie</span></th>
+          </tr></thead>
+          <tbody id="vergelijk-body"></tbody>
+        </table>
+      </div>
+      <div class="fine-print">
+        <div class="fp-title">Kleine lettertjes &amp; voorwaarden</div>
+        <ul>
+          <li>Bij <strong>BSO inclusief</strong> vakantieopvang heeft u recht op opvang tijdens de 12 vakantieweken per jaar.</li>
+          <li>Bij <strong>BSO inclusief</strong> vakantieopvang heeft u tevens recht op opvang tijdens erkende studiedagen van de school (voorwaarden gelden).</li>
+          <li>De toeslag wordt berekend op het fiscale maximum uurtarief 2026: BSO € 9,98/uur, dagopvang € 11,23/uur.</li>
+          <li>Bedragen zijn indicatief; de daadwerkelijke toeslag wordt vastgesteld door de Belastingdienst.</li>
+          <li>Berekening gebaseerd op de toeslagtabel 2026 van de Belastingdienst.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Terugbelformulier -->
+  <div class="callback-section">
+    <h2>Bel mij terug</h2>
+    <p>Wilt u persoonlijk advies over de beste opvangoptie voor uw gezin? Laat uw gegevens achter en wij nemen zo snel mogelijk contact met u op.</p>
+    <div class="cb-form">
+      <input type="text" class="cb-input" id="cb-naam" placeholder="Uw naam">
+      <input type="text" class="cb-input" id="cb-contact" placeholder="E-mailadres of mobiel nummer">
+      <button class="btn-cb" onclick="verstuurCallback()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Versturen
+      </button>
+      <div class="cb-ok" id="cb-ok">
+        <strong>Bedankt!</strong> We nemen zo spoedig mogelijk contact met u op.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  &copy; 2026 Humankind Kinderopvang &nbsp;&middot;&nbsp; Berekeningen zijn indicatief op basis van toeslagtabel 2026
+</footer>
+
+<script>
+// ===== TOESLAGTABEL 2026 =====
+const T = [
+  [0,24149,.96,.96],[24150,25756,.96,.96],[25757,27363,.96,.96],[27364,28973,.96,.96],
+  [28974,30579,.96,.96],[30580,32189,.96,.96],[32190,33795,.96,.96],[33796,35400,.96,.96],
+  [35401,37129,.96,.96],[37130,38855,.96,.96],[38856,40586,.96,.96],[40587,42313,.96,.96],
+  [42314,44046,.96,.96],[44047,45776,.96,.96],[45777,47546,.96,.96],[47547,49318,.96,.96],
+  [49319,51092,.96,.96],[51093,52864,.96,.96],[52865,54641,.96,.96],[54642,56412,.96,.96],
+  [56413,58184,.955,.956],[58185,59957,.948,.956],[59958,61895,.939,.956],[61896,65695,.924,.956],
+  [65696,69492,.916,.952],[69493,73292,.905,.946],[73293,77094,.882,.942],[77095,80891,.859,.939],
+  [80892,84693,.837,.932],[84694,88491,.812,.927],[88492,92291,.789,.922],[92292,96091,.767,.915],
+  [96092,99889,.743,.909],[99890,103694,.721,.905],[103695,107492,.696,.902],[107493,111290,.673,.895],
+  [111291,115090,.651,.891],[115091,118963,.627,.886],[118964,122857,.606,.879],[122858,126747,.585,.874],
+  [126748,130638,.564,.870],[130639,134527,.542,.867],[134528,138420,.523,.860],[138421,142312,.504,.854],
+  [142313,146205,.485,.850],[146206,150092,.465,.844],[150093,153982,.445,.840],[153983,157877,.425,.833],
+  [157878,161766,.405,.827],[161767,165657,.385,.817],[165658,169547,.365,.814],[169548,173440,.365,.806],
+  [173441,177335,.365,.797],[177336,181223,.365,.791],[181224,185114,.365,.782],[185115,189002,.365,.777],
+  [189003,192896,.365,.769],[192897,196789,.365,.762],[196790,200681,.365,.755],[200682,204571,.365,.745],
+  [204572,208458,.365,.740],[208459,212353,.365,.733],[212354,216242,.365,.725],[216243,220134,.365,.718],
+  [220135,224026,.365,.712],[224027,227915,.365,.704],[227916,231807,.365,.696],[231808,235697,.365,.691],
+  [235698,999999999,.365,.682]
+];
+
+// Vaste uren per maand (ongeacht dagen — dit zijn de waarden bij 1 dag/week)
+// Gebruiker geeft dagen/week op; uren schalen lineair
+const UREN_PER_DAG_PER_MND = {
+  'bso-in':   26,      // uren per maand bij 1 dag/week
+  'bso-ex':   15,      // uren per maand bij 1 dag/week
+  'dagopvang': 47.77   // uren per maand bij 1 dag/week
+};
+
+// Tarieven 2026
+const TAR = {
+  'bso-in':   { tarief:10.39, fiscmax:9.98 },
+  'bso-ex':   { tarief:12.58, fiscmax:9.98 },
+  'dagopvang':{ tarief:11.58, fiscmax:11.23 }
+};
+
+function getToeslag(inkomen,isEerste){
+  for(let r of T) if(inkomen<=r[1]) return isEerste?r[2]:r[3];
+  return isEerste?.365:.682;
+}
+
+function fmt(n){return '\u20ac\u202f'+n.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtPct(n){return (n*100).toFixed(1)+'%'}
+
+function parseInk(s){return parseInt(s.replace(/\./g,'').replace(/,/g,'').replace(/\s/g,''))||0}
+
+document.getElementById('inkomen').addEventListener('input',function(e){
+  let raw=e.target.value.replace(/\D/g,'');
+  if(raw){e.target.value=parseInt(raw).toLocaleString('nl-NL')}
+});
+document.getElementById('aantalKinderen').addEventListener('change',renderKinderenForm);
+
+function renderKinderenForm(){
+  const n=parseInt(document.getElementById('aantalKinderen').value);
+  const c=document.getElementById('kinderen-container');
+  const opts=[
+    {v:'bso-in',l:'BSO inclusief vakantieopvang'},
+    {v:'bso-ex',l:'BSO exclusief vakantieopvang'},
+    {v:'dagopvang',l:'Dagopvang (KDV)'}
+  ];
+  let cols=n<=2?n:2;
+  let h='<div class="section-label">Gegevens per kind</div><div class="children-grid" style="grid-template-columns:repeat('+cols+',1fr)">';
+  for(let i=1;i<=n;i++){
+    const defType=i===1?'bso-in':'bso-ex';
+    h+='<div class="child-card"><div class="child-lbl"><div class="child-num">'+i+'</div> Kind '+i+'</div>'+
+      '<div class="fg" style="margin-bottom:.8rem"><label for="type-'+i+'">Type opvang</label><div class="sel-wrap"><select id="type-'+i+'">'+
+      opts.map(o=>'<option value="'+o.v+'"'+( o.v===defType?' selected':'')+'>'+o.l+'</option>').join('')+
+      '</select></div></div>'+
+      '<div class="fg"><label for="dagen-'+i+'">Aantal dagen per week</label><div class="sel-wrap"><select id="dagen-'+i+'"><option value="1" selected>1 dag</option><option value="2">2 dagen</option><option value="3">3 dagen</option><option value="4">4 dagen</option><option value="5">5 dagen</option></select></div></div>'+
+      '</div>';
+  }
+  h+='</div>';
+  c.innerHTML=h;
+}
+renderKinderenForm();
+
+function berekenKosten(){
+  const inkomen=parseInk(document.getElementById('inkomen').value);
+  const n=parseInt(document.getElementById('aantalKinderen').value);
+  const errEl=document.getElementById('err');
+  if(!inkomen||inkomen<1){errEl.textContent='Vul een geldig gezinsinkomen in.';errEl.style.display='block';return}
+  errEl.style.display='none';
+
+  // Verzamel kinderen
+  let kids=[];
+  for(let i=1;i<=n;i++){
+    const type=document.getElementById('type-'+i).value;
+    const dagen=parseInt(document.getElementById('dagen-'+i).value);
+    // Uren per maand = vaste uren bij 1 dag × aantal dagen
+    const urenMnd=UREN_PER_DAG_PER_MND[type]*dagen;
+    kids.push({idx:i,type,dagen,urenMnd});
+  }
+
+  // Eerste kind = meeste uren
+  let sorted=[...kids].sort((a,b)=>b.urenMnd-a.urenMnd);
+  sorted=sorted.map((k,pos)=>{
+    const isEerste=pos===0;
+    const pct=getToeslag(inkomen,isEerste);
+    const {tarief,fiscmax}=TAR[k.type];
+    const bruto=tarief*k.urenMnd;
+    const toeslag=Math.min(tarief,fiscmax)*k.urenMnd*pct;
+    const netto=bruto-toeslag;
+    // BSO-ex berekening
+    const ue=UREN_PER_DAG_PER_MND['bso-ex']*k.dagen;
+    const brutoEx=TAR['bso-ex'].tarief*ue;
+    const toeslagEx=Math.min(TAR['bso-ex'].tarief,TAR['bso-ex'].fiscmax)*ue*pct;
+    const nettoEx=brutoEx-toeslagEx;
+    // BSO-in berekening
+    const ui=UREN_PER_DAG_PER_MND['bso-in']*k.dagen;
+    const brutoIn=TAR['bso-in'].tarief*ui;
+    const toeslagIn=Math.min(TAR['bso-in'].tarief,TAR['bso-in'].fiscmax)*ui*pct;
+    const nettoIn=brutoIn-toeslagIn;
+    return {...k,isEerste,pct,bruto,toeslag,netto,brutoEx,toeslagEx,nettoEx,brutoIn,toeslagIn,nettoIn};
+  });
+
+  // Herstel originele volgorde
+  const disp=[...sorted].sort((a,b)=>a.idx-b.idx);
+  renderResults(disp);
+}
+
+function renderResults(kids){
+  document.getElementById('results-section').style.display='block';
+  const tl={'bso-in':'BSO inclusief','bso-ex':'BSO exclusief','dagopvang':'Dagopvang'};
+
+  // Per kind kaartjes
+  document.getElementById('child-results').innerHTML=kids.map(k=>{
+    const b=k.isEerste?'<span class="badge-1">1e kind</span>':'<span class="badge-2">2e+ kind</span>';
+    return '<div class="child-result">'+
+      '<div class="cr-head"><div class="child-num">'+k.idx+'</div> Kind '+k.idx+' – '+tl[k.type]+' '+b+'</div>'+
+      '<div class="mrow"><span class="mlbl">Dagen per week</span><span class="mval">'+k.dagen+' dag'+( k.dagen>1?'en':'')+'</span></div>'+
+      '<div class="mrow"><span class="mlbl">Uren per maand</span><span class="mval">'+k.urenMnd.toFixed(1)+' uur</span></div>'+
+      '<div class="mrow"><span class="mlbl">Bruto kosten per maand</span><span class="mval">'+fmt(k.bruto)+'</span></div>'+
+      '<div class="mrow"><span class="mlbl">Toeslagpercentage</span><span class="mval" style="color:var(--green-mid)">'+fmtPct(k.pct)+'</span></div>'+
+      '<div class="mrow"><span class="mlbl">Kinderopvangtoeslag</span><span class="mval" style="color:var(--green)">− '+fmt(k.toeslag)+'</span></div>'+
+      '<div class="mrow total-r"><span class="mlbl">Netto per maand</span><span class="mval">'+fmt(k.netto)+'</span></div>'+
+      '</div>';
+  }).join('');
+
+  // Totaal alle kinderen
+  const totUren=kids.reduce((s,k)=>s+k.urenMnd,0);
+  const totBruto=kids.reduce((s,k)=>s+k.bruto,0);
+  const totToeslag=kids.reduce((s,k)=>s+k.toeslag,0);
+  const totNetto=kids.reduce((s,k)=>s+k.netto,0);
+  document.getElementById('child-results').innerHTML+=
+    '<div class="child-result" style="border:2px solid var(--green-mid);margin-top:0.3rem">'+
+    '<div class="cr-head" style="color:var(--green)">Totaal alle kinderen</div>'+
+    '<div class="mrow"><span class="mlbl">Totaal uren per maand</span><span class="mval">'+totUren.toFixed(1)+' uur</span></div>'+
+    '<div class="mrow"><span class="mlbl">Totaal bruto per maand</span><span class="mval">'+fmt(totBruto)+'</span></div>'+
+    '<div class="mrow"><span class="mlbl">Totaal toeslag per maand</span><span class="mval" style="color:var(--green)">− '+fmt(totToeslag)+'</span></div>'+
+    '<div class="mrow total-r"><span class="mlbl">Totaal netto per maand</span><span class="mval">'+fmt(totNetto)+'</span></div>'+
+    '<div class="mrow" style="border-bottom:none"><span class="mlbl">Totaal netto per jaar</span><span class="mval">'+fmt(totNetto*12)+'</span></div>'+
+    '</div>';
+
+  // BSO-vergelijking: alleen tonen als minimaal één kind BSO afneemt
+  // Dagopvangkinderen worden NIET meegenomen in de BSO-vergelijking
+  const bsoKids=kids.filter(k=>k.type!=='dagopvang');
+  const hasBso=bsoKids.length>0;
+  document.getElementById('bso-vergelijk-card').style.display=hasBso?'block':'none';
+  if(!hasBso){document.getElementById('results-section').scrollIntoView({behavior:'smooth',block:'start'});return;}
+
+  {
+    let rows='';
+    // BSO-kinderen: toon verschil exclusief vs inclusief
+    bsoKids.forEach(k=>{
+      const tl2={'bso-in':'BSO inclusief','bso-ex':'BSO exclusief'};
+      rows+='<tr><td class="v-lbl">Kind '+k.idx+' ('+tl2[k.type]+') – bruto</td><td class="v-ex">'+fmt(k.brutoEx)+'</td><td class="v-in">'+fmt(k.brutoIn)+'</td></tr>'+
+        '<tr><td class="v-lbl">Kind '+k.idx+' – toeslag ('+fmtPct(k.pct)+')</td>'+
+        '<td style="color:var(--green)">− '+fmt(k.toeslagEx)+'</td>'+
+        '<td style="color:var(--green)">− '+fmt(k.toeslagIn)+'</td></tr>'+
+        '<tr><td class="v-lbl"><strong>Kind '+k.idx+' – netto/mnd</strong></td><td class="v-ex"><strong>'+fmt(k.nettoEx)+'</strong></td><td class="v-in"><strong>'+fmt(k.nettoIn)+'</strong></td></tr>';
+    });
+    // Dagopvangkinderen: zelfde bedrag in beide kolommen
+    const dagKids=kids.filter(k=>k.type==='dagopvang');
+    dagKids.forEach(k=>{
+      rows+='<tr><td class="v-lbl">Kind '+k.idx+' (Dagopvang) – bruto</td><td>'+fmt(k.bruto)+'</td><td>'+fmt(k.bruto)+'</td></tr>'+
+        '<tr><td class="v-lbl">Kind '+k.idx+' – toeslag ('+fmtPct(k.pct)+')</td>'+
+        '<td style="color:var(--green)">− '+fmt(k.toeslag)+'</td>'+
+        '<td style="color:var(--green)">− '+fmt(k.toeslag)+'</td></tr>'+
+        '<tr><td class="v-lbl"><strong>Kind '+k.idx+' – netto/mnd</strong></td><td><strong>'+fmt(k.netto)+'</strong></td><td><strong>'+fmt(k.netto)+'</strong></td></tr>';
+    });
+    // Totalen: BSO-ex/in + dagopvang netto (zelfde voor beide kolommen)
+    const dagNetto=dagKids.reduce((s,k)=>s+k.netto,0);
+    const dagBruto=dagKids.reduce((s,k)=>s+k.bruto,0);
+    const dagToeslag=dagKids.reduce((s,k)=>s+k.toeslag,0);
+    const totBEx=bsoKids.reduce((s,k)=>s+k.brutoEx,0)+dagBruto;
+    const totTEx=bsoKids.reduce((s,k)=>s+k.toeslagEx,0)+dagToeslag;
+    const totNEx=bsoKids.reduce((s,k)=>s+k.nettoEx,0)+dagNetto;
+    const totBIn=bsoKids.reduce((s,k)=>s+k.brutoIn,0)+dagBruto;
+    const totTIn=bsoKids.reduce((s,k)=>s+k.toeslagIn,0)+dagToeslag;
+    const totNIn=bsoKids.reduce((s,k)=>s+k.nettoIn,0)+dagNetto;
+    const diff=totNIn-totNEx;
+    const winner=diff>0?'BSO exclusief':'BSO inclusief';
+
+    rows+='<tr class="tot"><td>Totaal bruto/mnd</td><td>'+fmt(totBEx)+'</td><td>'+fmt(totBIn)+'</td></tr>'+
+      '<tr class="tot"><td>Totaal toeslag/mnd</td><td>− '+fmt(totTEx)+'</td><td>− '+fmt(totTIn)+'</td></tr>'+
+      '<tr class="grand"><td><strong>Totaal netto per maand</strong></td><td><strong>'+fmt(totNEx)+'</strong></td><td><strong>'+fmt(totNIn)+'</strong></td></tr>'+
+      '<tr class="grand"><td><strong>Totaal netto per jaar</strong></td><td><strong>'+fmt(totNEx*12)+'</strong></td><td><strong>'+fmt(totNIn*12)+'</strong></td></tr>'+
+      '<tr><td colspan="3" style="text-align:center;background:var(--green);color:#fff;padding:1rem 1.2rem;font-size:1.05rem;font-weight:700;border-radius:0 0 7px 7px">🌿 '+winner+' is <span style="font-size:1.3rem">'+fmt(Math.abs(diff))+'</span> per maand goedkoper</td></tr>';
+    document.getElementById('vergelijk-body').innerHTML=rows;
+  }
+
+  document.getElementById('results-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function resetForm(){
+  document.getElementById('inkomen').value='';
+  document.getElementById('aantalKinderen').value='2';
+  document.getElementById('results-section').style.display='none';
+  document.getElementById('err').style.display='none';
+  renderKinderenForm();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function verstuurCallback(){
+  const naam=document.getElementById('cb-naam').value.trim();
+  const contact=document.getElementById('cb-contact').value.trim();
+  if(!contact){alert('Vul een e-mailadres of mobiel nummer in.');return}
+  const sub=encodeURIComponent('Terugbelverzoek – Kostenberekening BSO');
+  const body=encodeURIComponent('Naam: '+(naam||'(niet opgegeven')+'\nContact: '+contact+'\n\nVerstuurd via de kostenberekeningspagina van Humankind.');
+  window.location.href='mailto:olafpool@humankind.nl?subject='+sub+'&body='+body;
+  document.getElementById('cb-ok').style.display='block';
+  document.getElementById('cb-naam').value='';
+  document.getElementById('cb-contact').value='';
+}
+</script>
+</body>
+</html>
